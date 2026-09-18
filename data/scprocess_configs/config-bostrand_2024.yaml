@@ -1,0 +1,43 @@
+project:
+  proj_dir:         /pstore/data/brain-sc-analysis/projects/bostrand_2024
+  arv_uuids: ['arkau-4zz18-z3c17mfo88qmlur']
+  arv_instance:     arkau
+  show_arv_uuids:   False
+  full_tag:         bostrand_2024
+  short_tag:        bostrand
+  your_name:        Will Macnair (1), Maruša Koderman (2)
+  affiliation:      (1) Computational Sciences Center of Excellence, F Hoffmann-La Roche Ltd, (2) Department of Molecular Life Sciences, University of Zurich
+  sample_metadata:  /pstore/data/brain-sc-analysis/projects/bostrand_2024/data/metadata/bostrand_2024_harmonized_metadata.csv
+  metadata_vars: [diagnosis, sex, tissue_broad, tissue_fine]
+  ref_txome:        human_2024
+  date_stamp:       "2026-04-04"
+  custom_sample_params: data/configs/custom_sample_params_bostrand.yaml
+ambient:
+  ambient_method:   cellbender
+qc:
+  qc_min_counts: 500
+  qc_min_feats:  300
+  qc_max_mito:   0.1
+  qc_min_splice: 0
+  qc_max_splice: 0.75
+  qc_min_cells:  100
+  dbl_min_feats: 100
+  exclude_mito:  True
+marker_genes:
+  mkr_custom_genesets:
+  - name: human_brain
+label_celltypes:
+  - labeller:    scprocess
+    model:       human_cns
+resources:
+  retries: 3
+  mins_run_mapping: 180
+  n_run_mapping: 16
+zoom:
+  - /pstore/data/brain-sc-analysis/projects/bostrand_2024/data/configs/zoom_params_bostrand_2024_astrocytes.yaml
+  #- /pstore/data/brain-sc-analysis/projects/bostrand_2024/data/configs/zoom_params_bostrand_2024_ependymal.yaml
+  - /pstore/data/brain-sc-analysis/projects/bostrand_2024/data/configs/zoom_params_bostrand_2024_myeloid.yaml
+  - /pstore/data/brain-sc-analysis/projects/bostrand_2024/data/configs/zoom_params_bostrand_2024_neurons.yaml
+  - /pstore/data/brain-sc-analysis/projects/bostrand_2024/data/configs/zoom_params_bostrand_2024_oligos.yaml
+  #- /pstore/data/brain-sc-analysis/projects/bostrand_2024/data/configs/zoom_params_bostrand_2024_lymphoid.yaml
+  - /pstore/data/brain-sc-analysis/projects/bostrand_2024/data/configs/zoom_params_bostrand_2024_vascular.yaml

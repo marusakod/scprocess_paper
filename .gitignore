@@ -21,5 +21,4 @@ output/compare_hvg_methods/*/*/integrated_dt.csv.gz
 output/compare_hvg_methods/*/*/*/standardized_variance_stats.csv.gz
 output/compare_hvg_methods/*/*/*/top_hvgs_counts.h5
 output/compare_hvg_methods/*/*/*/integrated_dt.csv.gz
-data/
 
