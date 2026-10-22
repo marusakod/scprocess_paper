@@ -15,7 +15,7 @@
 
 <title>Code for reproducing figures in scprocess manuscript</title>
 
-<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="site_libs/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
@@ -366,7 +366,7 @@ manuscript</h1>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-ok text-success"
+workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -377,8 +377,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
-</a>
+class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> </a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -387,13 +387,13 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-09-11
+<strong>Last updated:</strong> 2026-10-22
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 7
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 0
+aria-hidden="true"></span> 1
 </p>
 <p>
 <strong>Knit directory:</strong> <code>scprocess_paper/</code> <span
@@ -416,18 +416,21 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
-<span class="glyphicon glyphicon-ok text-success"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
-</a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
+<span class="glyphicon glyphicon-exclamation-sign text-danger"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
+changes </a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguptodate"
+<div id="strongRMarkdownfilestronguncommittedchanges"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>Great! Since the R Markdown file has been committed to the Git
-repository, you know the exact version of the code that produced these
-results.</p>
+<p>The R Markdown file has staged changes. To know which version of the
+R Markdown file created these results, you’ll want to first commit it to
+the Git repo. If you’re still working on the analysis, you can ignore
+this warning. When you’re finished, you can run
+<code>wflow_publish</code> to commit the R Markdown file and build the
+HTML.</p>
 </div>
 </div>
 </div>
@@ -518,15 +521,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcommarusakodscprocesspapertree0d9f18e69ddb18bba5a94e2a7f58d7790483a73ctargetblank0d9f18ea">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcommarusakodscprocesspapertreeb1c2e063e5b552a7844cfc6f8661aa54827a95d9targetblankb1c2e06a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/marusakod/scprocess_paper/tree/0d9f18e69ddb18bba5a94e2a7f58d7790483a73c" target="_blank">0d9f18e</a>
+<a href="https://github.com/marusakod/scprocess_paper/tree/b1c2e063e5b552a7844cfc6f8661aa54827a95d9" target="_blank">b1c2e06</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcommarusakodscprocesspapertree0d9f18e69ddb18bba5a94e2a7f58d7790483a73ctargetblank0d9f18ea"
+id="strongRepositoryversionstrongahrefhttpsgithubcommarusakodscprocesspapertreeb1c2e063e5b552a7844cfc6f8661aa54827a95d9targetblankb1c2e06a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -536,7 +539,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/marusakod/scprocess_paper/tree/0d9f18e69ddb18bba5a94e2a7f58d7790483a73c" target="_blank">0d9f18e</a>.
+<a href="https://github.com/marusakod/scprocess_paper/tree/b1c2e063e5b552a7844cfc6f8661aa54827a95d9" target="_blank">b1c2e06</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -552,10 +555,11 @@ were generated:
 <pre><code>
 Ignored files:
     Ignored:    .DS_Store
+    Ignored:    .Rhistory
+    Ignored:    .Rproj.user/
     Ignored:    ._.DS_Store
     Ignored:    .log/
-    Ignored:    analysis/figure/
-    Ignored:    data/
+    Ignored:    analysis/figure_1c.png
     Ignored:    output/compare_hvg_methods/.cache/
     Ignored:    output/compare_hvg_methods/.log/
     Ignored:    output/compare_hvg_methods/absinta_2021/all_excl_ambient/integrated_dt.csv.gz
@@ -1030,9 +1034,20 @@ Untracked files:
     Untracked:  .gitattributes
     Untracked:  README.md
     Untracked:  analysis/custom.css
+    Untracked:  analysis/figure_1b.svg
+    Untracked:  analysis/figure_1c.svg
+    Untracked:  analysis/figure_s1.svg
+    Untracked:  analysis/figure_s2.svg
     Untracked:  analysis/license.Rmd
     Untracked:  pb_celltypes_data.tar.gz
     Untracked:  scprocess_paper.Rproj
+
+Unstaged changes:
+    Modified:   analysis/compare_hvg_methods.Rmd
+
+Staged changes:
+    Modified:   analysis/compare_hvg_methods.Rmd
+    Modified:   code/compare_hvg_methods.R
 
 </code></pre>
 <p>
@@ -1077,6 +1092,23 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/marusakod/scprocess_paper/ca95e607f344f75f1408da4f210720f2d16a8ef4/public/compare_hvg_methods.html" target="_blank">ca95e60</a>
+</td>
+<td>
+Marusa Koderman
+</td>
+<td>
+2026-09-11
+</td>
+<td>
+added html
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -1182,26 +1214,12 @@ hvg_data = c(hvg_data$hvg_all, unlist(hvg_data$hvg_by_lineage, recursive = FALSE
 <pre class="r"><code># load results of fgsea on ambient genes
 
 fgsea_data = cached_rds(file.path(cache_dir, &quot;fgsea_data.rds&quot;), {
-  path_sets = c(&quot;go_bp&quot;, &quot;go_cc&quot;)
-  lapply(path_sets, function(ps) {
-    config_ls %&gt;% lapply(function(cf) load_fgsea_comparison(cf, out_dir, path_set = ps))
-  }) %&gt;% setNames(path_sets)
-}, overwrite = overwrite)
-
-path_set_labels = c(
-  go_bp = &quot;Supplementary Figure 1: GO Biological Process&quot;,
-  go_cc = &quot;Supplementary Figure 2: GO Cellular Component&quot;
-  )</code></pre>
+  config_ls %&gt;% lapply(function(cf) load_fgsea_comparison(cf, out_dir, path_set = &quot;go_bp&quot;))
+}, overwrite = overwrite)</code></pre>
 <pre class="r"><code># get common ambient HVGs across studies for batch aware and unaware feature selection
 
 common_ambient_hvg_batch_unaware = common_ambient_gene_table(hvg_data, n_top = 10, hvg_method = &quot;all_keep_ambient&quot;)
 common_ambient_hvg_batch_aware   = common_ambient_gene_table(hvg_data, n_top = 10, hvg_method = &quot;sample_keep_ambient&quot;)</code></pre>
-<pre class="r"><code># check which common ambient genes overlap with leading edge genes for significant fgsea terms
-
-leading_edge_overlap_gene_dt = list(
-  all_keep_ambient    = leading_edge_overlap_dt(fgsea_data, common_ambient_hvg_batch_unaware$symbol),
-  sample_keep_ambient = leading_edge_overlap_dt(fgsea_data, common_ambient_hvg_batch_aware$symbol)
-)</code></pre>
 <pre class="r"><code># load psuedobulk counts for common ambient HVGs
 
 pseudobulk_cell_types = c(&quot;astrocytes&quot;, &quot;myeloid&quot;, &quot;oligos&quot;, &quot;neurons&quot;, &quot;vascular&quot;, &quot;all cells&quot;)
@@ -1221,48 +1239,30 @@ common_ambient_expr_ls = list(
   )</code></pre>
 <div id="figures" class="section level2">
 <h2>Figures</h2>
-<div id="figure-1b" class="section level3">
-<h3>Figure 1B</h3>
-<p>Proportion of HVGs that are ambient in different lineages.</p>
+<div id="figure-2b" class="section level3">
+<h3>Figure 2B</h3>
 <pre class="r"><code>print(plot_prop_ambient(hvg_data))</code></pre>
-<p><img src="figure/compare_hvg_methods.Rmd/figure_1b-1.png" alt="" width="624" style="display: block; margin: auto;" /></p>
+<p><img src="figure/compare_hvg_methods.Rmd/plot_prop_ambient-1.png" alt="" width="624" style="display: block; margin: auto;" /></p>
 </div>
-<div id="supplementary-figure-1-2" class="section level3 tabset">
-<h3 class="tabset">Supplementary Figure 1, 2</h3>
-<pre class="r"><code>for (ps in c(&quot;go_bp&quot;, &quot;go_cc&quot;)) {
-  cat(sprintf(&quot;#### %s\n\n&quot;, path_set_labels[ps]))
-  pl_ls = lapply(c(&quot;all cells&quot;, lineages), function(lin){
-    plot_gsea_dotplot_by_lineage(fgsea_data[[ps]], sel_lineage = lin)
-  })
-  print(wrap_plots(pl_ls, ncol = 1, nrow = 4))
-  cat(&quot;\n\n&quot;)
-}</code></pre>
-<div id="supplementary-figure-1-go-biological-process"
-class="section level4">
-<h4>Supplementary Figure 1: GO Biological Process</h4>
-<p><img src="figure/compare_hvg_methods.Rmd/gsea_dotplots_by_lineage-1.png" alt="" width="1056" style="display: block; margin: auto;" /></p>
-</div>
-<div id="supplementary-figure-2-go-cellular-component"
-class="section level4">
-<h4>Supplementary Figure 2: GO Cellular Component</h4>
-<p><img src="figure/compare_hvg_methods.Rmd/gsea_dotplots_by_lineage-2.png" alt="" width="1056" style="display: block; margin: auto;" /></p>
-</div>
-</div>
-<div id="figure-1c" class="section level3">
-<h3>Figure 1C</h3>
-<pre class="r"><code>tmp_term_dt = data.table(
-  gene = c(&quot;HBB&quot;, &quot;HBA2&quot;, &quot;FGF14&quot;, &quot;PAK3&quot;, &quot;GFAP&quot;),
-  term = c(&quot;term1&quot;, &quot;term1&quot;, &quot;term2&quot;, &quot;term2&quot;, &quot;term2&quot;)
-)
-plot_common_ambient_heatmap(
+<div id="figure-2c" class="section level3">
+<h3>Figure 2C</h3>
+<pre class="r"><code>plot_common_ambient_heatmap(
   common_ambient_hvg_batch_unaware,
   common_ambient_expr_ls$all_keep_ambient,
-  use_zscore = TRUE, term_dt = tmp_term_dt
+  use_zscore = TRUE
   )</code></pre>
 <p><img src="figure/compare_hvg_methods.Rmd/common_ambient_batch_unaware_heatmap-1.png" alt="" width="1152" style="display: block; margin: auto;" /></p>
 </div>
-<div id="supplementary-figure-3" class="section level3">
-<h3>Supplementary Figure 3</h3>
+<div id="supplementary-figure-1" class="section level3">
+<h3>Supplementary Figure 1</h3>
+<pre class="r"><code>pl_ls = lapply(c(lineages,&quot;all cells&quot;), function(lin){
+    plot_gsea_dotplot_by_lineage(fgsea_data, sel_lineage = lin)
+  })
+print(wrap_plots(pl_ls, ncol = 1, nrow = 4))</code></pre>
+<p><img src="figure/compare_hvg_methods.Rmd/gsea_dotplots_by_lineage-1.png" alt="" width="1056" style="display: block; margin: auto;" /></p>
+</div>
+<div id="supplementary-figure-2" class="section level3">
+<h3>Supplementary Figure 2</h3>
 <pre class="r"><code>plot_common_ambient_heatmap(
   common_ambient_hvg_batch_aware,
   common_ambient_expr_ls$sample_keep_ambient,
@@ -1278,7 +1278,7 @@ Session information
 </p>
 <div id="workflowr-sessioninfo" class="collapse">
 <pre class="r"><code>sessionInfo()</code></pre>
-<pre><code>R version 4.5.2 (2025-10-31)
+<pre><code>R version 4.6.0 (2026-04-24)
 Platform: x86_64-pc-linux-gnu
 Running under: Red Hat Enterprise Linux 8.10 (Ootpa)
 
@@ -1301,44 +1301,44 @@ attached base packages:
 [8] methods   base     
 
 other attached packages:
- [1] patchwork_1.3.2             edgeR_4.8.2                
- [3] limma_3.66.0                SingleCellExperiment_1.32.0
- [5] SummarizedExperiment_1.40.0 Biobase_2.70.0             
- [7] GenomicRanges_1.62.1        Seqinfo_1.0.0              
- [9] IRanges_2.44.0              S4Vectors_0.49.1-1         
-[11] BiocGenerics_0.56.0         generics_0.1.4             
-[13] MatrixGenerics_1.22.0       matrixStats_1.5.0          
-[15] circlize_0.4.18             ComplexHeatmap_2.26.1      
+ [1] patchwork_1.3.2             edgeR_4.10.7               
+ [3] limma_3.68.5                SingleCellExperiment_1.34.0
+ [5] SummarizedExperiment_1.42.0 Biobase_2.72.0             
+ [7] GenomicRanges_1.64.0        Seqinfo_1.2.0              
+ [9] IRanges_2.46.0              S4Vectors_0.50.3           
+[11] BiocGenerics_0.58.1         generics_0.1.4             
+[13] MatrixGenerics_1.24.0       matrixStats_1.5.0          
+[15] circlize_0.4.18             ComplexHeatmap_2.28.0      
 [17] stringr_1.6.0               ggbeeswarm_0.7.3           
 [19] magrittr_2.0.5              scales_1.4.0               
 [21] yaml_2.3.12                 ggplot2_4.0.3              
-[23] data.table_1.18.2.1         workflowr_1.7.2            
+[23] data.table_1.18.6.1         workflowr_1.7.2            
 
 loaded via a namespace (and not attached):
  [1] tidyselect_1.2.1    dplyr_1.2.1         vipor_0.4.7        
  [4] farver_2.1.2        S7_0.2.2            fastmap_1.2.0      
  [7] promises_1.5.0      digest_0.6.39       lifecycle_1.0.5    
-[10] cluster_2.1.8.2     Cairo_1.7-0         statmod_1.5.1      
-[13] processx_3.9.0      compiler_4.5.2      rlang_1.2.0        
-[16] sass_0.4.10         tools_4.5.2         knitr_1.51         
-[19] S4Arrays_1.10.1     DelayedArray_0.36.1 RColorBrewer_1.1-3 
-[22] abind_1.4-8         withr_3.0.2         git2r_0.36.2       
-[25] colorspace_2.1-2    iterators_1.0.14    dichromat_2.0-0.1  
-[28] cli_3.6.6           rmarkdown_2.31      crayon_1.5.3       
-[31] otel_0.2.0          rstudioapi_0.18.0   httr_1.4.8         
-[34] rjson_0.2.23        cachem_1.1.0        parallel_4.5.2     
-[37] XVector_0.50.0      vctrs_0.7.3         Matrix_1.7-5       
-[40] jsonlite_2.0.0      callr_3.7.6         GetoptLong_1.1.1   
+[10] cluster_2.1.8.3     Cairo_1.7-0         statmod_1.5.2      
+[13] processx_3.9.0      compiler_4.6.0      rlang_1.3.0        
+[16] sass_0.4.10         tools_4.6.0         knitr_1.52         
+[19] S4Arrays_1.12.1     DelayedArray_0.38.2 RColorBrewer_1.1-3 
+[22] abind_1.4-8         withr_3.0.3         git2r_0.36.2       
+[25] colorspace_2.1-4    iterators_1.0.14    dichromat_2.0-1    
+[28] cli_3.6.6           rmarkdown_2.32      crayon_1.5.3       
+[31] otel_0.2.0          rstudioapi_0.19.0   httr_1.4.9         
+[34] rjson_0.2.23        cachem_1.1.0        parallel_4.6.0     
+[37] XVector_0.52.0      vctrs_0.7.3         Matrix_1.7-6       
+[40] jsonlite_2.0.0      callr_3.8.0         GetoptLong_1.1.1   
 [43] clue_0.3-68         beeswarm_0.4.0      magick_2.9.1       
 [46] locfit_1.5-9.12     foreach_1.5.2       jquerylib_0.1.4    
 [49] glue_1.8.1          codetools_0.2-20    ps_1.9.3           
-[52] stringi_1.8.7       gtable_0.3.6        shape_1.4.6.1      
+[52] stringi_1.8.9       gtable_0.3.6        shape_1.4.6.1      
 [55] later_1.4.8         tibble_3.3.1        pillar_1.11.1      
 [58] htmltools_0.5.9     R6_2.6.1            doParallel_1.0.17  
-[61] rprojroot_2.1.1     evaluate_1.0.5      lattice_0.22-9     
-[64] png_0.1-9           httpuv_1.6.17       bslib_0.10.0       
-[67] Rcpp_1.1.1-1.1      SparseArray_1.10.10 whisker_0.4.1      
-[70] xfun_0.57           fs_2.1.0            getPass_0.2-4      
+[61] rprojroot_2.1.1     evaluate_1.0.5      lattice_0.23-1     
+[64] png_0.1-9           httpuv_1.6.17       bslib_0.12.0       
+[67] Rcpp_1.1.2          SparseArray_1.12.3  whisker_0.4.1      
+[70] xfun_0.62           fs_2.1.0            getPass_0.2-4      
 [73] pkgconfig_2.0.3     GlobalOptions_0.1.4</code></pre>
 </div>
 </div>

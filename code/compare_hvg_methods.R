@@ -18,7 +18,6 @@ COMBOS = c("sample_excl_ambient", "sample_keep_ambient",
 
 GSEA_REGEX = "^(HALLMARK_|GOBP_|GOCC_|GOMF_|BIOCARTA_|REACTOME_|KEGG_)(.+)"
 
-
 # utils
 cached_rds <- function(path, code, overwrite = FALSE, envir = parent.frame()) {
   if (!overwrite && file.exists(path)) {
@@ -34,6 +33,13 @@ cached_rds <- function(path, code, overwrite = FALSE, envir = parent.frame()) {
 
 .stop_missing <- function(f, label) {
   if (!file.exists(f)) stop(sprintf("Required file not found (%s):\n  %s", label, f))
+}
+
+
+save_svg <- function(expr, file, width, height, pointsize = 12) {
+  grDevices::svg(file, width = width, height = height, pointsize = pointsize)
+  on.exit(grDevices::dev.off())
+  force(expr)
 }
 
 .parse_config <- function(config_f) {
@@ -182,12 +188,13 @@ plot_prop_ambient <- function(dat_ls) {
   ), by = .(method, zoom)]
 
   ggplot(dt, aes(x = method, y = prop_ambient_hvgs, fill = method)) +
-    geom_quasirandom(shape = 21, size = 2, width = 0.2, alpha = 0.8) +
+    geom_quasirandom(shape = 21, size = 3, width = 0.2, alpha = 0.8) +
     theme_minimal() +
     facet_wrap(~zoom, nrow = 1, scales = "fixed", strip.position = "bottom") +
-    scale_fill_brewer(palette = "Set2",
+    scale_fill_manual(values = c("#85409D", "#EEA727"), breaks = c("all_keep_ambient", "sample_keep_ambient"),
       labels = c(sample_keep_ambient = "batch-aware HVG selection", all_keep_ambient = "batch-unaware HVG selection")) +
     theme(
+      text             = element_text(family = "Arial"),
       axis.text.x      = element_blank(),
       panel.grid.major = element_blank(),
       panel.grid.minor = element_blank(),
@@ -195,11 +202,12 @@ plot_prop_ambient <- function(dat_ls) {
       strip.background = element_blank(),
       axis.line.y      = element_line(color = "black", linewidth = 0.5),
       axis.line.x      = element_line(color = "black", linewidth = 0.5),
-      strip.text       = element_text(size = 11),
+      strip.text       = element_text(size = 13),
       axis.text.y      = element_text(size = 10),
-      axis.title.y     = element_text(size = 11),
+      axis.title.y     = element_text(size = 13),
       legend.text      = element_text(size = 11),
-      legend.position  = 'bottom'
+      legend.position = c(0.68, 0.9),
+      legend.background = element_rect(fill = "white", color = "grey80")
     ) +
     scale_y_continuous(limits = c(0, 1), breaks = scales::pretty_breaks()) +
     labs(x = NULL, y = "Proportion of HVGs that are ambient", fill = NULL) +
@@ -211,7 +219,7 @@ plot_prop_ambient <- function(dat_ls) {
     geom_point(
       data = stats_dt,
       aes(x = method, y = med),
-      colour = "black", size = 2, inherit.aes = FALSE
+      colour = "black", size = 3, inherit.aes = FALSE
     )
 }
 
@@ -277,7 +285,7 @@ COMMON_AMBIENT_GLIAL_TYPES = c("myeloid", "oligos", "astrocytes")
 
   if (use_zscore) {
     plot_dt[, value := as.numeric(scale(avg_logcpm)), by = .(gene_id, zoom)]
-    fill_lab = "row z-score\n(log CPM)\n(counts after CellBender)"
+    fill_lab = "row z-score (log CPM); counts after CellBender"
   } else {
     plot_dt[, value := avg_logcpm]
     fill_lab = "mean log CPM"
@@ -307,10 +315,6 @@ COMMON_AMBIENT_GLIAL_TYPES = c("myeloid", "oligos", "astrocytes")
   plot_dt[, col_id := paste(cell_type, study, sep = "|")]
   mat[cbind(as.character(plot_dt$gene_facet_id), plot_dt$col_id)] = plot_dt$value
 
-  # the (gene, study, cell_type) grid built upstream is a full cross product, so it
-  # includes study/cell_type combos where that zoom's pseudobulk was never computed at
-  # all -- those columns/rows are NA for every entry. Drop them before display.
-
   keep_cols = colSums(!is.na(mat)) > 0
   keep_rows = rowSums(!is.na(mat)) > 0
   mat     = mat[keep_rows, keep_cols, drop = FALSE]
@@ -330,8 +334,6 @@ COMMON_AMBIENT_GLIAL_TYPES = c("myeloid", "oligos", "astrocytes")
     col_fun = colorRamp2(seq(rng[1], rng[2], length.out = length(pal)), pal)
   }
 
-  # hclust can't handle NA distances (missing zoom pseudobulk for a study/cell_type);
-  # impute per-column mean for clustering purposes only, the displayed tile stays NA
   impute_for_clust = function(m) {
     m_imp = apply(m, 2, function(col) {
       col[is.na(col)] = mean(col, na.rm = TRUE)
@@ -358,15 +360,15 @@ COMMON_AMBIENT_GLIAL_TYPES = c("myeloid", "oligos", "astrocytes")
     term_mat = .term_membership_mat(row_symbols, term_dt)
     term_df = as.data.frame(lapply(as.data.frame(term_mat), factor, levels = c(0, 1)))
     colnames(term_df) = colnames(term_mat)
-    annot_fontsize = 9
+    annot_fontsize = 11
     right_annot = rowAnnotation(
       df = term_df,
       col = setNames(rep(list(c(`0` = "white", `1` = "black")), ncol(term_df)), colnames(term_df)),
       show_legend         = FALSE,
       annotation_name_side = "top",
       annotation_name_rot = 90,
-      annotation_name_gp  = gpar(fontsize = annot_fontsize),
-      simple_anno_size    = unit(4, "mm"),
+      annotation_name_gp  = gpar(fontsize = annot_fontsize, fontfamily = "Arial"),
+      simple_anno_size    = unit(3, "mm"),
       gp                  = gpar(col = "black", lwd = 0.5)
     )
     name_widths_mm = vapply(colnames(term_df), function(s) {
@@ -380,32 +382,51 @@ COMMON_AMBIENT_GLIAL_TYPES = c("myeloid", "oligos", "astrocytes")
     name              = fill_lab,
     col               = col_fun,
     na_col            = "grey85",
+    use_raster        = FALSE,
     row_split         = row_split,
     cluster_row_slices = FALSE,
     cluster_rows      = clust_rows_fun,
     show_row_dend     = TRUE,
     row_labels        = sub(".*\\|", "", row_ids),
-    row_names_gp      = gpar(fontsize = 8),
-    row_title_rot     = 0,
-    row_title_gp      = gpar(fontsize = 10, fontface = "bold"),
+    row_names_gp      = gpar(fontsize = 10, fontfamily = "Arial"),
+    row_title_rot     = 90,
+    row_title_gp      = gpar(fontsize = 12, fontface = "bold", fontfamily = "Arial"),
     column_split      = col_split,
     cluster_columns   = FALSE,
     column_labels     = col_dt$study,
-    column_names_gp   = gpar(fontsize = 8),
-    column_title_gp   = gpar(fontsize = 10, fontface = "bold"),
+    column_names_gp   = gpar(fontsize = 10, fontfamily = "Arial"),
+    column_title_gp   = gpar(fontsize = 12, fontface = "bold", fontfamily = "Arial"),
     border            = TRUE,
     rect_gp           = gpar(col = "white", lwd = 0.5),
     layer_fun         = diagonal_layer_fun,
     right_annotation  = right_annot,
-    heatmap_legend_param = list(title = fill_lab)
+    show_heatmap_legend = FALSE
+  )
+
+  lgd = ComplexHeatmap::Legend(
+    col_fun         = col_fun,
+    title           = fill_lab,
+    direction       = "horizontal",
+    title_position  = "leftcenter",
+    grid_height     = unit(7, "mm"),
+    legend_width    = unit(4, "cm"),
+    title_gp        = gpar(fontsize = 12, fontface = "bold", fontfamily = "Arial"),
+    labels_gp       = gpar(fontsize = 11, fontfamily = "Arial")
   )
 
   ComplexHeatmap::draw(ht,
     column_title      = "Columns are cell types for gene expression",
     column_title_side = "top",
+    column_title_gp   = gpar(fontsize = 14, fontfamily = "Arial"),
     row_title         = "Rows are cell types for gene selection",
     row_title_side    = "left",
-    padding           = unit.c(unit(2, "mm"), unit(2, "mm"), top_pad, unit(2, "mm"))
+    row_title_gp      = gpar(fontsize = 14, fontfamily = "Arial"),
+    padding           = unit.c(unit(20, "mm"), unit(2, "mm"), top_pad, unit(2, "mm"))
+  )
+  ComplexHeatmap::draw(lgd,
+    x    = unit(1, "npc") - unit(3, "mm"),
+    y    = unit(0, "npc") + unit(3, "mm"),
+    just = c("right", "bottom")
   )
   invisible(NULL)
 }
@@ -466,13 +487,24 @@ plot_gsea_dotplot_by_lineage <- function(dat_ls, sel_lineage, n_top_up = 5,
         size = -log10_padj_trunc, alpha = signif) +
     geom_point(shape = 21, colour = "black") +
     scale_fill_distiller(palette = "RdBu", limits = c(-max_nes, max_nes),
-      breaks = pretty_breaks()) +
+      breaks = pretty_breaks(),
+      guide = guide_colorbar(raster = FALSE, barwidth = unit(3, "mm"), barheight = unit(2, "cm"))) +
     scale_alpha_manual(values = c(significant = 1, not = 0.5)) +
     scale_size(range = c(1, 6), breaks = pretty_breaks()) +
+    guides(
+      size  = guide_legend(override.aes = list(alpha = 1), keywidth = unit(4, "mm"), keyheight = unit(4, "mm")),
+      alpha = guide_legend(override.aes = list(size = 3), keywidth = unit(4, "mm"), keyheight = unit(4, "mm"))
+    ) +
     theme_bw() +
-    theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1),
-          axis.text.y = element_text(size = 13),
-          panel.grid  = element_blank()) +
+    theme(axis.text.x    = element_text(angle = 45, vjust = 1, hjust = 1),
+          axis.text.y    = element_text(size = 13),
+          panel.grid     = element_blank(),
+          legend.position  = "right",
+          legend.box       = "vertical",
+          legend.spacing.y = unit(1, "mm"),
+          legend.title     = element_text(size = 9),
+          legend.text      = element_text(size = 8),
+          legend.margin    = margin(0, 0, 0, 0)) +
     labs(x = "Project", y = NULL, title = sel_lineage,
          fill  = "NES",
          size  = "-log10(padj)",

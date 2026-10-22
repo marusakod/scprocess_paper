@@ -55,16 +55,8 @@ hvg_data = c(hvg_data$hvg_all, unlist(hvg_data$hvg_by_lineage, recursive = FALSE
 # load results of fgsea on ambient genes
 
 fgsea_data = cached_rds(file.path(cache_dir, "fgsea_data.rds"), {
-  path_sets = c("go_bp", "go_cc")
-  lapply(path_sets, function(ps) {
-    config_ls %>% lapply(function(cf) load_fgsea_comparison(cf, out_dir, path_set = ps))
-  }) %>% setNames(path_sets)
+  config_ls %>% lapply(function(cf) load_fgsea_comparison(cf, out_dir, path_set = "go_bp"))
 }, overwrite = overwrite)
-
-path_set_labels = c(
-  go_bp = "Supplementary Figure 1: GO Biological Process",
-  go_cc = "Supplementary Figure 2: GO Cellular Component"
-  )
 ```
 
 ```{r common_ambient_genes}
@@ -72,16 +64,6 @@ path_set_labels = c(
 
 common_ambient_hvg_batch_unaware = common_ambient_gene_table(hvg_data, n_top = 10, hvg_method = "all_keep_ambient")
 common_ambient_hvg_batch_aware   = common_ambient_gene_table(hvg_data, n_top = 10, hvg_method = "sample_keep_ambient")
-```
-
-
-```{r leading_edge_overlap}
-# check which common ambient genes overlap with leading edge genes for significant fgsea terms
-
-leading_edge_overlap_gene_dt = list(
-  all_keep_ambient    = leading_edge_overlap_dt(fgsea_data, common_ambient_hvg_batch_unaware$symbol),
-  sample_keep_ambient = leading_edge_overlap_dt(fgsea_data, common_ambient_hvg_batch_aware$symbol)
-)
 ```
 
 ```{r load_pseudobulks}
@@ -107,42 +89,54 @@ common_ambient_expr_ls = list(
 
 ## Figures
 
-### Figure 1B
+### Figure 2B
 
-Proportion of HVGs that are ambient in different lineages.
-
-```{r figure_1b, fig.width = 6.5, fig.height = 3.5}
+```{r plot_prop_ambient, fig.width = 6.5, fig.height = 3.5}
 print(plot_prop_ambient(hvg_data))
 ```
 
-### Supplementary Figure 1, 2 {.tabset}
-
-```{r gsea_dotplots_by_lineage, fig.width = 11, fig.height = 15, results = "asis"}
-for (ps in c("go_bp", "go_cc")) {
-  cat(sprintf("#### %s\n\n", path_set_labels[ps]))
-  pl_ls = lapply(c("all cells", lineages), function(lin){
-    plot_gsea_dotplot_by_lineage(fgsea_data[[ps]], sel_lineage = lin)
-  })
-  print(wrap_plots(pl_ls, ncol = 1, nrow = 4))
-  cat("\n\n")
-}
+```{r save_figure_2b, include = FALSE}
+#save_svg(print(plot_prop_ambient(hvg_data)), "analysis/figure_1b.svg", width = 5.5, height = 3.5)
 ```
 
-### Figure 1C
+### Figure 2C
 
 ```{r common_ambient_batch_unaware_heatmap, fig.width = 12, fig.height = 9}
-tmp_term_dt = data.table(
-  gene = c("HBB", "HBA2", "FGF14", "PAK3", "GFAP"),
-  term = c("term1", "term1", "term2", "term2", "term2")
-)
 plot_common_ambient_heatmap(
   common_ambient_hvg_batch_unaware,
   common_ambient_expr_ls$all_keep_ambient,
-  use_zscore = TRUE, term_dt = tmp_term_dt
+  use_zscore = TRUE
   )
 ```
 
-### Supplementary Figure 3
+```{r save_figure_2c, include = FALSE}
+# save_svg(
+#   plot_common_ambient_heatmap(
+#     common_ambient_hvg_batch_unaware,
+#     common_ambient_expr_ls$all_keep_ambient,
+#     use_zscore = TRUE
+#     ),
+#   "analysis/figure_1c.svg", width = 12, height = 10
+#   )
+```
+
+### Supplementary Figure 1
+
+```{r gsea_dotplots_by_lineage, fig.width = 11, fig.height = 15, results = "asis"}
+pl_ls = lapply(c(lineages,"all cells"), function(lin){
+    plot_gsea_dotplot_by_lineage(fgsea_data, sel_lineage = lin)
+  })
+print(wrap_plots(pl_ls, ncol = 1, nrow = 4))
+```
+
+```{r saved_fugure_s1, include = FALSE}
+# save_svg(
+#   print(wrap_plots(pl_ls, ncol = 1, nrow = 4)),
+#   "analysis/figure_s1.svg", width = 11, height = 15
+#   )
+```
+
+### Supplementary Figure 2
 
 ```{r common_ambient_batch_aware_heatmap, fig.width = 12, fig.height = 9}
 plot_common_ambient_heatmap(
@@ -151,3 +145,14 @@ plot_common_ambient_heatmap(
   use_zscore = TRUE
   )
 ```
+```{r save_figure_s2, include = FALSE}
+# save_svg(
+#   plot_common_ambient_heatmap(
+#   common_ambient_hvg_batch_aware,
+#   common_ambient_expr_ls$sample_keep_ambient,
+#   use_zscore = TRUE
+#   ),
+#   "analysis/figure_s2.svg", width = 12, height = 10
+#   )
+```
+
