@@ -1,4 +1,4 @@
-# scprocess_paper
+# `scprocess` manuscipt figures  
 
 Analysis code and figures for the [`scprocess` manuscript](https://www.biorxiv.org/content/10.64898/2026.03.09.710141v1), comparing highly-variable-gene (HVG) selection strategies across published human brain single-nucleus/single-cell RNA-seq datasets.
 
